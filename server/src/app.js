@@ -15,6 +15,8 @@ import properties from './routes/properties.js'
 import uploads from './routes/uploads.js'
 
 export const app = express()
+app.set('trust proxy', 1)
+
 app.use(helmet({
   contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:', 'blob:', 'https:', 'http:'], 'upgrade-insecure-requests': null } },
   strictTransportSecurity: config.cookieSecure,
